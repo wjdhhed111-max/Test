@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloria Multi-Page UI</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        /* ပုံများပြသမည့် နေရာ */
+        .page-container {
+            flex: 1;
+            width: 100%;
+            position: relative;
+        }
+
+        .page-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* ပုံမပြတ်အောင် ညှိပေးသည် */
+            position: absolute;
+            display: none; /* အစပိုင်းတွင် အကုန်ဖျောက်ထားမည် */
+        }
+
+        .active-page {
+            display: block; /* ရွေးထားသော page တစ်ခုပဲ ပြမည် */
+        }
+
+        /* အောက်ခြေ Navigation Bar */
+        .nav-bar {
+            width: 100%;
+            height: 70px;
+            background: #05010a;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #221533;
+            padding-bottom: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 10px;
+        }
+
+        .nav-item.active {
+            color: #a855f7; /* Active ဖြစ်နေလျှင် ခရမ်းရောင်ပြမည် */
+            text-shadow: 0 0 10px #a855f7;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <img id="home-page" src="home.jpg" class="page-image active-page">
+        <img id="shops-page" src="shops.jpg" class="page-image">
+        <img id="sell-page" src="sell.jpg" class="page-image">
+        <img id="chat-page" src="chat.jpg" class="page-image">
+        <img id="account-page" src="account.jpg" class="page-image">
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-item active" onclick="switchPage('home')">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('shops')">
+            <span class="nav-icon">🏬</span>
+            <span>Shops</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('sell')">
+            <span class="nav-icon">⚡</span>
+            <span>Sell</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('chat')">
+            <span class="nav-icon">💬</span>
+            <span>Chat Box</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('account')">
+            <span class="nav-icon">👤</span>
+            <span>Account</span>
+        </div>
+    </div>
+
+    <script>
+        function switchPage(pageName) {
+            // ၁။ အကုန်လုံးကို အရင်ဖျောက်မယ်
+            const allPages = document.querySelectorAll('.page-image');
+            allPages.forEach(p => p.classList.remove('active-page'));
+
+            const allNavs = document.querySelectorAll('.nav-item');
+            allNavs.forEach(n => n.classList.remove('active'));
+
+            // ၂။ ရွေးလိုက်တဲ့ Page ကိုပဲ ပြမယ်
+            document.getElementById(pageName + '-page').classList.add('active-page');
+
+            // ၃။ နှိပ်လိုက်တဲ့ Icon ကို အရောင်ပြောင်းမယ်
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
